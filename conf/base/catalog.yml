@@ -14,7 +14,8 @@ lifestyle:
     encoding: utf-8
 
 heart_data:
-  type: pandas.CSVDataSet
+  type: pandas.CSVDataset
   filepath: data/01_raw/heart_2020_cleaned.csv
   load_args:
     encoding: utf-8
+
