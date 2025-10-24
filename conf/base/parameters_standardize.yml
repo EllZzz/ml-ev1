@@ -1,0 +1,36 @@
+std_schema:
+  # Esquema canónico al que mapearemos:
+  columns: ["dataset_origin","age_years","age_cat","sex",
+            "height_cm","weight_kg","bmi",
+            "sbp","dbp",
+            "chol_total","hdl","ldl","triglycerides",
+            "glucose_mgdl","glucose_cat",
+            "smoke_status","alcohol_use","physical_activity",
+            "target_cvd","target_source"]
+
+mappings:
+  # heart_2020 (Yes/No → 1/0)
+  yes_no:
+    Yes: 1
+    No: 0
+  sex_heart:
+    Male: M
+    Female: F
+
+  # cardio (revisar metadata para sentido de 'gender' y categorías 1–3)
+  gender_cardio: {}   # EJEMPLO: {1: "F", 2: "M"}  ← Ajusta sólo si confirmas en tu diccionario de datos
+  chol_cardio: {}     # EJEMPLO: {1: "normal", 2: "above_norm", 3: "well_above"}
+  gluc_cardio: {}     # Ídem
+
+  # smoking dataset
+  smk_stat: {}        # EJEMPLO: {1: "current", 2: "ex", 3: "never"}
+  drk_yn:
+    Y: 1
+    N: 0
+
+ranges_checks:
+  height_cm: [80, 250]
+  weight_kg: [25, 300]
+  sbp: [70, 260]
+  dbp: [40, 160]
+  bmi: [10, 80]
